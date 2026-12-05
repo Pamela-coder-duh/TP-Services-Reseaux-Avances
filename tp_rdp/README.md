@@ -79,9 +79,9 @@ J'ai bien coché ce qu'il faut
 
 J'ai essayé de  me connecter depuis ma machine mais ça marche alors j'essaie avec une autre machine Windows qui est sur le meme réseau que moi.
 
-![Connexion à distance tout en ayant configuré les options de connexion](images/05-connexionadistance.png)
+![Connexion à distance tout en ayant configuré les options de connexion](images/05-connexionadistance.jpeg)
 
-![Infos de connexion](images/06-infosconnexion.png)
+![Infos de connexion](images/06-infosconnexion.jpeg)
 
 J'ai pu me connecter à mon pc depuis un autre et je constate que les application s'affichent et envoient des notifications comme sur mon pc. Mais, certainesn applications ne marchent pas très bien.
 
