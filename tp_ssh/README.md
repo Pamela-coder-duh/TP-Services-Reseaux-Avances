@@ -71,19 +71,19 @@ sudo systemctl start ssh
 
 **Vérification de l'installation du paquet :**
 
-![apt policy openssh-server](images/04-aptpolicy.png)
+![apt policy openssh-server](images/04-aptpolicy.png.png)
 
 La ligne `Installé` indique une version, donc le paquet est bien installé.
 
 **Démarrage et état du service :**
 
-![Démarrage et statut du service ssh](images/05-start-status-ssh.png)
+![Démarrage et statut du service ssh](images/05-start-status-ssh.png.png)
 
 Le service est `active (running)` et écoute sur le port 22 (`Server listening on 0.0.0.0 port 22`).
 
 **Vérification que le port 22 est ouvert :**
 
-![Port 22 en écoute](images/06-port-22.png)
+![Port 22 en écoute](images/06-port-22.png.png)
 
 Le port 22 est en état `LISTEN`, en IPv4 et en IPv6.
 
@@ -101,13 +101,13 @@ ssh pamela@192.168.1.14
 
 À la première connexion, SSH ne connaît pas encore le serveur et demande de confirmer son empreinte (*fingerprint*). Après avoir répondu `yes`, elle est enregistrée dans le fichier `known_hosts`, et SSH préviendra si elle change un jour.
 
-![Confirmation de l'empreinte du serveur](images/07-ssh-fingerprint.png)
+![Confirmation de l'empreinte du serveur](images/07-ssh-fingerprint.png.png)
 
 Le mot de passe de `pamela` est ensuite demandé, puis le message de bienvenue d'Ubuntu s'affiche :
 
-![Message de bienvenue](images/08-ssh-bienvenue.png)
+![Message de bienvenue](images/08-ssh-bienvenue.png.png)
 
-![Prompt sur le serveur](images/09-ssh-prompt.png)
+![Prompt sur le serveur](images/09-ssh-prompt.png.png)
 
 Le prompt `pamela@pamela-server:~$` montre que je suis connectée au serveur depuis mon PC Windows.
 
@@ -137,7 +137,7 @@ ssh-keygen -t ed25519
 
 J'ai choisi l'algorithme **Ed25519**, plus moderne et plus court que RSA. L'emplacement par défaut a été gardé et la passphrase laissée vide (pour les besoins du TP).
 
-![Génération de la paire de clés](images/10-keygen.png)
+![Génération de la paire de clés](images/10-keygen.png.png)
 
 ### 5.2 Vérification de la présence des fichiers et de leur contenu
 
@@ -146,11 +146,11 @@ dir %USERPROFILE%\.ssh
 type %USERPROFILE%\.ssh\id_ed25519.pub
 ```
 
-![Fichiers du dossier .ssh](images/11-dir-ssh.png)
+![Fichiers du dossier .ssh](images/11-dir-ssh.png.png)
 
 On y trouve `id_ed25519` (clé privée) et `id_ed25519.pub` (clé publique).
 
-![Contenu de la clé publique](images/12-type-pub.png)
+![Contenu de la clé publique](images/12-type-pub.png.png)
 
 La clé publique tient sur une seule ligne qui commence par `ssh-ed25519`. Elle peut être partagée sans risque, contrairement à la clé privée.
 
@@ -162,7 +162,7 @@ scp C:\Users\hp\.ssh\id_ed25519.pub pamela@192.168.1.14:/home/pamela
 
 `scp` copie un fichier à travers une connexion SSH (donc chiffrée). Le mot de passe est encore demandé à ce stade, car la clé n'est pas encore en place.
 
-![Copie avec scp](images/13-scp.png)
+![Copie avec scp](images/13-scp.png.png)
 
 ### 5.4 Enregistrement de la clé sur le serveur
 
@@ -180,7 +180,7 @@ cat ~/.ssh/authorized_keys
 - `>>` **ajoute** la clé à la fin du fichier `authorized_keys` sans effacer les clés déjà présentes (`>` écraserait le fichier).
 - Les droits `700` et `600` réservent l'accès au propriétaire. Sans eux, SSH ignore la clé par sécurité.
 
-![Enregistrement de la clé](images/14-authorized-keys.png)
+![Enregistrement de la clé](images/14-authorized-keys.png.png)
 
 ### 5.5 Test de connexion
 
@@ -188,7 +188,7 @@ cat ~/.ssh/authorized_keys
 ssh pamela@192.168.1.14
 ```
 
-![Connexion sans mot de passe](images/15-connexion-sans-mdp.png)
+![Connexion sans mot de passe](images/15-connexion-sans-mdp.png.png)
 
 La connexion s'ouvre directement, **sans demander de mot de passe** : l'authentification par clé fonctionne. Le message `Last login ... from 192.168.1.9` confirme que la connexion vient bien de mon PC Windows.
 
@@ -213,7 +213,7 @@ Tout ce qui est envoyé sur le port local du PC est transporté chiffré par SSH
 
 On a installé Apache sur la VM (`sudo apt install apache2`) et vérifié qu'il tourne :
 
-![Statut d'Apache](images/16-apache-status.png)
+![Statut d'Apache](images/16-apache-status.png.png)
 
 Puis vérifié qu'il écoute sur le port 80 :
 
@@ -221,7 +221,7 @@ Puis vérifié qu'il écoute sur le port 80 :
 ss -tlnp
 ```
 
-![Port 80 en écoute](images/17-port-80.png)
+![Port 80 en écoute](images/17-port-80.png.png)
 
 Ouverture du tunnel depuis Windows :
 
@@ -229,21 +229,21 @@ Ouverture du tunnel depuis Windows :
 ssh -L 1024:127.0.0.1:80 pamela@192.168.1.14
 ```
 
-![Ouverture du tunnel web](images/18-tunnel-web.png)
+![Ouverture du tunnel web](images/18-tunnel-web.png.png)
 
 Le port 1024 de mon PC est redirigé vers le port 80 de la VM. La fenêtre doit rester ouverte, sinon le tunnel se ferme.
 
 **Test dans le navigateur** (`http://localhost:1024`) :
 
-![Page Apache via le tunnel](images/19-page-apache.png)
+![Page Apache via le tunnel](images/19-page-apache.png.png)
 
 La page d'accueil d'Apache s'affiche : la requête web est bien passée par le tunnel.
 
 **Preuve que c'est le tunnel qui fonctionne :** On a fermé la session avec `exit`, puis rechargé la page.
 
-![Fermeture du tunnel](images/20-exit-tunnel.png)
+![Fermeture du tunnel](images/20-exit-tunnel.png.png)
 
-![Page inaccessible après la fermeture](images/21-page-inaccessible.png)
+![Page inaccessible après la fermeture](images/21-page-inaccessible.png.png)
 
 La page n'est plus accessible (`ERR_CONNECTION_REFUSED`) : plus rien n'écoute sur le port 1024.
 
@@ -251,13 +251,13 @@ La page n'est plus accessible (`ERR_CONNECTION_REFUSED`) : plus rien n'écoute s
 
 J'ai installé MariaDB et vérifié son état :
 
-![Statut de MariaDB](images/22-mariadb-status.png)
+![Statut de MariaDB](images/22-mariadb-status.png.png)
 
 Le service est `active (running)`.
 
 J'ai ensuite créé une base, un utilisateur et ses droits :
 
-![Création de la base et de l'utilisateur](images/23-mariadb-sql.png)
+![Création de la base et de l'utilisateur](images/23-mariadb-sql.png.png)
 
 - Un utilisateur dédié est nécessaire, car `root` de MariaDB utilise une authentification locale et ne peut pas se connecter par le réseau.
 - L'utilisateur est défini avec `@'localhost'`, car à travers le tunnel la connexion arrive sur le serveur comme venant de lui-même.
@@ -268,13 +268,13 @@ Ouverture du tunnel vers MariaDB :
 ssh -L 1025:127.0.0.1:3306 pamela@192.168.1.14
 ```
 
-![Ouverture du tunnel MariaDB](images/24-tunnel-mariadb.png)
+![Ouverture du tunnel MariaDB](images/24-tunnel-mariadb.png.png)
 
 Le port de destination **3306** est le port par défaut de MariaDB. J'ai pris le port local **1025**, différent de celui du tunnel web (1024), pour distinguer les deux tunnels et pouvoir les garder ouverts en même temps.
 
 **Vérification :**
 
-![Vérification du port local](images/25-netstat-test.png)
+![Vérification du port local](images/25-netstat-test.png.png)
 
 `netstat` montre que mon PC écoute sur `127.0.0.1:1025` et `Test-NetConnection` répond `TcpTestSucceeded : True` : le tunnel vers MariaDB est opérationnel.
 
@@ -285,7 +285,7 @@ Ce premier test prouve que le tunnel est actif et répond, mais pas qu'une conne
 
 La connexion réussit et la base `tp_ssh` apparaît dans la liste :
 
-![Base tp_ssh dans HeidiSQL](images/28-heidisql-tp-ssh.png)
+![Base tp_ssh dans HeidiSQL](images/28-heidisql-tp-ssh.png.png)
 
 
 Le client se connecte à `127.0.0.1` sur mon PC, et non à l'adresse de la VM : la requête passe donc bien par le tunnel SSH. Ce test prouve qu'une vraie connexion MariaDB, avec identifiants, traverse le tunnel, et pas seulement que le port répond.
