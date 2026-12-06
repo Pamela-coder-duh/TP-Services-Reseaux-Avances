@@ -46,7 +46,7 @@ Le serveur utilise l'utilisateur `pamela`.
 
 **Test de connectivité (ping depuis Windows vers la VM) :**
 
-![Ping vers la VM](images/03-ping.png)
+![Ping vers la VM](images/03-ping.png.png)
 
 4 paquets envoyés, 4 reçus, 0 % de perte : le PC et la VM communiquent. Le TTL de 64 est typique d'une machine Linux (Windows répond avec 128).
 
