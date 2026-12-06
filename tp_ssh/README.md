@@ -71,7 +71,7 @@ sudo systemctl start ssh
 
 **Vérification de l'installation du paquet :**
 
-![apt policy openssh-server](images/04-apt-policy.png)
+![apt policy openssh-server](images/04-aptpolicy.png)
 
 La ligne `Installé` indique une version, donc le paquet est bien installé.
 
